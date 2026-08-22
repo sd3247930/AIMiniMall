@@ -38,10 +38,17 @@ public class DataInitializer implements CommandLineRunner {
     @Value("${minimall.admin.password:admin123}")
     private String adminPassword;
 
+    @Value("${minimall.demo.username:demo}")
+    private String demoUsername;
+
+    @Value("${minimall.demo.password:demo123}")
+    private String demoPassword;
+
     @Override
     @Transactional
     public void run(String... args) {
         initAdmin();
+        initDemoUser();
         initSampleData();
     }
 
@@ -57,6 +64,20 @@ public class DataInitializer implements CommandLineRunner {
         admin.setRole("ADMIN");
         userRepository.save(admin);
         log.info("已创建管理员账号：{} / {}", adminUsername, adminPassword);
+    }
+
+    /** 创建普通用户测试账号（幂等：已存在则跳过） */
+    private void initDemoUser() {
+        if (userRepository.existsByUsername(demoUsername)) {
+            return;
+        }
+        User demo = new User();
+        demo.setUsername(demoUsername);
+        demo.setPassword(passwordEncoder.encode(demoPassword));
+        demo.setNickname("普通用户");
+        demo.setRole("USER");
+        userRepository.save(demo);
+        log.info("已创建普通用户测试账号：{} / {}", demoUsername, demoPassword);
     }
 
     /** 分类与商品为空时写入示例数据（与 data.sql 保持一致） */

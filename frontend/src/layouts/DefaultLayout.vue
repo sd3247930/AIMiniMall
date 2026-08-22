@@ -37,6 +37,9 @@ function handleLogout() {
             <el-badge :value="cartStore.count" :hidden="cartStore.count === 0">购物车</el-badge>
           </router-link>
           <router-link to="/orders" class="nav-item">我的订单</router-link>
+          <router-link v-if="userStore.isAdmin" to="/admin" class="nav-item admin-entry">
+            管理后台
+          </router-link>
         </nav>
 
         <div class="user-area">
@@ -139,6 +142,10 @@ function handleLogout() {
 .nav-item.router-link-active {
   color: #ee4d2d;
   font-weight: 600;
+}
+
+.admin-entry {
+  color: #ee4d2d;
 }
 
 .user-area {

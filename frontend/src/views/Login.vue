@@ -52,7 +52,9 @@ async function handleSubmit() {
         还没有账号？
         <router-link to="/register" class="link">立即注册</router-link>
       </div>
-      <div class="admin-tip">管理员账号：admin / admin123</div>
+      <div class="admin-tip">
+        测试账号：管理员 admin / admin123 ｜ 普通用户 demo / demo123
+      </div>
     </div>
   </div>
 </template>

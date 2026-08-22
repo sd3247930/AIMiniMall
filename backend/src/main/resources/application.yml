@@ -44,6 +44,10 @@ minimall:
   admin:
     username: ${MINIMALL_ADMIN_USERNAME:admin}
     password: ${MINIMALL_ADMIN_PASSWORD:admin123}
+  demo:
+    # 普通用户测试账号（首次启动自动创建）
+    username: ${MINIMALL_DEMO_USERNAME:demo}
+    password: ${MINIMALL_DEMO_PASSWORD:demo123}
 
 springdoc:
   swagger-ui:
