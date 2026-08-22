@@ -58,7 +58,7 @@ function handleLogout() {
               <template #dropdown>
                 <el-dropdown-menu>
                   <el-dropdown-item @click="router.push('/member')">
-                    <el-icon><Crown /></el-icon> 会员中心
+                    <el-icon><Medal /></el-icon> 会员中心
                   </el-dropdown-item>
                   <el-dropdown-item v-if="userStore.isAdmin" @click="router.push('/admin')">
                     <el-icon><Setting /></el-icon> 管理后台
