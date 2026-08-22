@@ -6,10 +6,10 @@ import com.minimall.dto.OrderDto;
 import com.minimall.entity.*;
 import com.minimall.repository.CartItemRepository;
 import com.minimall.repository.OrderRepository;
+import com.minimall.repository.OrderSpecs;
 import com.minimall.repository.ProductRepository;
 import com.minimall.repository.UserRepository;
 import com.minimall.util.MemberTier;
-import jakarta.persistence.criteria.Predicate;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -144,16 +144,10 @@ public class OrderService {
         return OrderDto.from(order);
     }
 
-    /** 管理端：分页查询全部订单，可按状态过滤 */
+    /** 管理端：分页查询全部订单，可按状态与订单号模糊过滤 */
     @Transactional(readOnly = true)
-    public Page<OrderDto> adminPage(String status, int page, int size) {
-        Specification<Order> spec = (root, query, criteriaBuilder) -> {
-            if (status == null || status.isBlank()) {
-                return null;
-            }
-            Predicate predicate = criteriaBuilder.equal(root.get("status"), status);
-            return predicate;
-        };
+    public Page<OrderDto> adminPage(String status, String keyword, int page, int size) {
+        Specification<Order> spec = OrderSpecs.build(status, keyword);
         Pageable pageable = PageRequest.of(Math.max(page, 0), Math.min(Math.max(size, 1), 100),
                 Sort.by(Sort.Direction.DESC, "createdAt"));
         return orderRepository.findAll(spec, pageable).map(OrderDto::from);

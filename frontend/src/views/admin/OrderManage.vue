@@ -9,6 +9,7 @@ const total = ref(0)
 const page = ref(1)
 const size = 10
 const status = ref('')
+const keyword = ref('')
 const detailVisible = ref(false)
 const detailOrder = ref(null)
 
@@ -35,6 +36,7 @@ async function loadList() {
       page: page.value - 1,
       size,
       status: status.value || undefined,
+      keyword: keyword.value || undefined,
     })
     list.value = data.content
     total.value = data.totalElements
@@ -56,12 +58,25 @@ function showDetail(order) {
   detailVisible.value = true
 }
 
+function handleSearch() {
+  page.value = 1
+  loadList()
+}
+
 onMounted(loadList)
 </script>
 
 <template>
   <div>
     <div class="toolbar">
+      <el-input
+        v-model="keyword"
+        placeholder="搜索订单号…"
+        clearable
+        class="search-input"
+        @keyup.enter="handleSearch"
+        @clear="handleSearch"
+      />
       <el-select v-model="status" placeholder="全部状态" class="status-select" @change="loadList">
         <el-option v-for="opt in statusOptions" :key="opt.value" :label="opt.label" :value="opt.value" />
       </el-select>
@@ -157,6 +172,10 @@ onMounted(loadList)
 
 .status-select {
   width: 180px;
+}
+
+.search-input {
+  width: 240px;
 }
 
 .items-table {

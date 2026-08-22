@@ -24,8 +24,9 @@ public class AdminOrderController {
     public ApiResponse<Page<OrderDto>> list(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size,
-            @RequestParam(required = false) String status) {
-        return ApiResponse.success(orderService.adminPage(status, page, size));
+            @RequestParam(required = false) String status,
+            @RequestParam(required = false) String keyword) {
+        return ApiResponse.success(orderService.adminPage(status, keyword, page, size));
     }
 
     /** 修改订单状态（发货 / 完成 / 取消） */
