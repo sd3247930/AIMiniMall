@@ -8,6 +8,7 @@ import com.minimall.repository.CartItemRepository;
 import com.minimall.repository.OrderRepository;
 import com.minimall.repository.ProductRepository;
 import com.minimall.repository.UserRepository;
+import com.minimall.util.MemberTier;
 import jakarta.persistence.criteria.Predicate;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -59,6 +60,12 @@ public class OrderService {
         order.setReceiverPhone(request.getReceiverPhone());
         order.setReceiverAddress(request.getReceiverAddress());
 
+        // 会员折扣：按下单时用户当前等级计算（升级后从下一笔订单生效）
+        int memberLevel = user.getMemberLevel() == null ? 0 : user.getMemberLevel();
+        BigDecimal discountRate = MemberTier.discountRate(memberLevel);
+        order.setMemberLevel(memberLevel);
+        order.setDiscountRate(discountRate);
+
         BigDecimal total = BigDecimal.ZERO;
         List<OrderItem> orderItems = new ArrayList<>();
         for (CartItem cartItem : cartItems) {
@@ -85,7 +92,8 @@ public class OrderService {
             product.setStock(product.getStock() - cartItem.getQuantity());
         }
 
-        order.setTotalAmount(total);
+        order.setOriginalAmount(total);
+        order.setTotalAmount(MemberTier.applyDiscount(total, memberLevel));
         order.setItems(orderItems);
         orderRepository.save(order);
         cartItemRepository.deleteByUserId(userId);
@@ -116,6 +124,11 @@ public class OrderService {
         order.setStatus(PAID);
         order.setPayMethod(payMethod);
         order.setPaidAt(LocalDateTime.now());
+        // 支付成功：累计消费并即时刷新会员等级（下一笔订单享受新折扣）
+        User user = order.getUser();
+        BigDecimal spent = user.getTotalSpent() == null ? BigDecimal.ZERO : user.getTotalSpent();
+        user.setTotalSpent(spent.add(order.getTotalAmount()));
+        user.setMemberLevel(MemberTier.resolveLevel(user.getTotalSpent()));
         return OrderDto.from(order);
     }
 

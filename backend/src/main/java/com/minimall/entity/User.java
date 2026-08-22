@@ -5,7 +5,10 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
+
+import com.minimall.util.MemberTier;
 
 /**
  * 用户实体，对应 users 表
@@ -44,6 +47,14 @@ public class User {
     /** 角色：USER 普通用户 / ADMIN 管理员 */
     @Column(nullable = false, length = 20)
     private String role = "USER";
+
+    /** 会员等级：0 普通 / 1 心悦1 / 2 心悦2 / 3 心悦3 */
+    @Column(name = "member_level", nullable = false)
+    private Integer memberLevel = MemberTier.LEVEL_NORMAL;
+
+    /** 累计消费金额（已支付订单合计，会员升级依据） */
+    @Column(name = "total_spent", nullable = false, precision = 12, scale = 2)
+    private BigDecimal totalSpent = BigDecimal.ZERO;
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;

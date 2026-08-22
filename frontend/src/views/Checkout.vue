@@ -1,17 +1,22 @@
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { getCart } from '@/api/cart'
 import { createOrder } from '@/api/order'
 import { useUserStore } from '@/stores/user'
 import { useCartStore } from '@/stores/cart'
+import { memberLevelText, discountText } from '@/utils/member'
 
 const router = useRouter()
 const userStore = useUserStore()
 const cartStore = useCartStore()
 
 const summary = ref({ items: [], totalCount: 0, totalAmount: 0 })
+// 会员折扣预估：按当前用户等级计算应付金额
+const memberRate = computed(() => userStore.user?.memberDiscountRate || 1)
+const discountedTotal = computed(() => Math.round(summary.value.totalAmount * memberRate.value * 100) / 100)
+const savings = computed(() => Math.round((summary.value.totalAmount - discountedTotal.value) * 100) / 100)
 const submitting = ref(false)
 const formRef = ref()
 const form = reactive({
@@ -109,6 +114,10 @@ async function handleSubmit() {
             <span>商品金额</span>
             <span class="price">{{ summary.totalAmount }}</span>
           </div>
+          <div class="summary-row" v-if="memberRate < 1">
+            <span>会员折扣（{{ memberLevelText(userStore.user.memberLevel) }} {{ discountText(memberRate) }}）</span>
+            <span class="savings">-¥{{ savings }}</span>
+          </div>
           <div class="summary-row">
             <span>运费</span>
             <span>¥0.00</span>
@@ -116,7 +125,7 @@ async function handleSubmit() {
           <el-divider />
           <div class="summary-row total">
             <span>应付总额</span>
-            <span class="price">{{ summary.totalAmount }}</span>
+            <span class="price">{{ discountedTotal }}</span>
           </div>
           <el-button type="primary" size="large" class="submit-btn" :loading="submitting" @click="handleSubmit">
             提交订单
@@ -185,5 +194,9 @@ async function handleSubmit() {
 
 .submit-btn {
   width: 100%;
+}
+
+.savings {
+  color: #ee4d2d;
 }
 </style>

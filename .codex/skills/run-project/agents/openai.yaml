@@ -1,0 +1,4 @@
+interface:
+  display_name: "运行项目"
+  short_description: "自动检查并安装依赖，启动 Mini Mall 全栈应用（后端 8080 + 前端 5173）"
+  default_prompt: "运行项目"

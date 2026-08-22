@@ -3,6 +3,7 @@ import { onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useUserStore } from '@/stores/user'
 import { useCartStore } from '@/stores/cart'
+import { memberLevelText } from '@/utils/member'
 
 const router = useRouter()
 const userStore = useUserStore()
@@ -43,10 +44,22 @@ function handleLogout() {
             <el-dropdown>
               <span class="user-name">
                 {{ userStore.user?.nickname || userStore.user?.username }}
+                <el-tag
+                  v-if="userStore.user?.memberLevel > 0"
+                  size="small"
+                  type="danger"
+                  effect="plain"
+                  class="member-tag"
+                >
+                  {{ memberLevelText(userStore.user.memberLevel) }}
+                </el-tag>
                 <el-icon class="el-icon--right"><ArrowDown /></el-icon>
               </span>
               <template #dropdown>
                 <el-dropdown-menu>
+                  <el-dropdown-item @click="router.push('/member')">
+                    <el-icon><Crown /></el-icon> 会员中心
+                  </el-dropdown-item>
                   <el-dropdown-item v-if="userStore.isAdmin" @click="router.push('/admin')">
                     <el-icon><Setting /></el-icon> 管理后台
                   </el-dropdown-item>
@@ -139,6 +152,10 @@ function handleLogout() {
   color: #333;
   display: flex;
   align-items: center;
+}
+
+.member-tag {
+  margin: 0 6px;
 }
 
 .link-login {

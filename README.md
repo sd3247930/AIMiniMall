@@ -10,6 +10,7 @@
 - 用户体系：注册、登录（JWT）、退出登录
 - 购物车：加入、修改数量、删除、清空
 - 订单：确认收货信息下单、模拟支付（支付宝/微信/银行卡/余额）、取消订单、订单状态跟踪
+- 会员中心：心悦会员等级展示、升级进度、等级权益说明
 
 **管理端（需管理员账号）**
 - 控制台：用户数、商品数、订单数、销售额统计
@@ -20,8 +21,10 @@
 **通用能力**
 - 统一响应结构 `{ code, message, data }`，`code=0` 表示成功
 - BCrypt 密码加密，JWT 认证，角色权限控制（USER / ADMIN）
+- 心悦会员体系：按累计消费自动升级，订单自动享折扣（9.8 / 9.5 / 9 折）
 - 参数校验、全局异常处理、跨域配置、Swagger 接口文档
 - 数据库初始化脚本（`schema.sql` / `data.sql`）+ 启动自动初始化
+- 项目级 Codex 开发工作流：4 个 agent 代理 + 13 个技能 + 质量门禁 git 钩子（见下文）
 
 ## 技术栈
 
@@ -59,7 +62,50 @@ AIMiniMall/
 │           ├── application.yml      # 默认 H2 配置
 │           ├── application-dev.yml  # MySQL 配置
 │           └── db/                  # schema.sql / data.sql
+├── .codex/                   # 项目级 Codex 配置
+│   ├── agents/               # 子代理（tester/reviewer/quality-engineer/gitcommit-agent）
+│   ├── hooks/                # PreToolUse 钩子（质量门禁第二道防线）
+│   └── skills/               # 13 个技能（代码审查/测试/安全/文档/识图等）
+├── .githooks/                # pre-commit / pre-push 质量门禁钩子
+├── AGENTS.md                 # 项目规则（Codex 会话自动读取）
+├── skills-guide.md           # 技能使用指南
 └── README.md
+```
+
+## 会员体系（心悦等级）
+
+按**已支付订单累计金额**自动升级，支付成功即时生效，升级后**从下一笔订单**开始享受折扣：
+
+| 等级 | 升级门槛（累计消费） | 后续订单折扣 |
+| --- | --- | --- |
+| 心悦1级 | ≥ 8000 元 | 9.8 折 |
+| 心悦2级 | ≥ 80000 元 | 9.5 折 |
+| 心悦3级 | ≥ 800000 元 | 9 折 |
+
+- 下单时按用户当前等级计算折扣，订单保存原价合计、折扣率与会员等级快照（`original_amount` / `discount_rate` / `member_level`）。
+- 支付成功后 `users.total_spent` 累加实付金额并重算等级；会员信息在登录、`/api/auth/me`、`/api/member/me` 中返回。
+- 前端会员中心页（`/member`）展示当前等级、升级进度与权益表；结算页按等级预估折扣，订单详情页显示原价与折扣。
+
+## Codex 开发工作流（agent / skills / hooks）
+
+从鲲鹏记账项目迁移并适配到本项目技术栈（Vue 3 + Spring Boot）：
+
+- **4 个子代理**（`.codex/agents/`）：`tester`（JUnit + node:test 测试）、`reviewer`（代码审查）、`quality-engineer`（安全审计 + 注释检查）、`gitcommit-agent`（测试 → 质量检查 → 提交）。
+- **13 个技能**（`.codex/skills/`）：代码审查、注释检查、安全审计、单元测试、运行项目、项目初始化、文档生成、构建体积优化、重新打包、Git 管理、存档提交、上传 GitHub、识图/生图（claude-vision-skill）。
+- **质量门禁**（`.githooks/` + `.codex/hooks/`）：提交前校验两张通行证（单元测试 + 质量检查），指纹与工作区一致才放行。
+
+启用 git 钩子（首次克隆后执行一次）：
+
+```bash
+git config core.hooksPath .githooks
+```
+
+识图/生图技能首次使用前配置（API Key 不提交）：
+
+```bash
+cd .codex/skills/claude-vision-skill
+npm install
+copy .env.example .env   # 填入阿里云百炼 DASHSCOPE_API_KEY
 ```
 
 ## 快速开始
@@ -132,6 +178,8 @@ java -jar target/minimall-backend-1.0.0.jar --spring.profiles.active=dev
 | 商品列表 | `GET /api/products?page=&size=&keyword=&categoryId=` | 公开 |
 | 商品详情 | `GET /api/products/{id}` | 公开 |
 | 分类列表 | `GET /api/categories` | 公开 |
+| 会员等级规则 | `GET /api/member/levels` | 公开 |
+| 我的会员信息 | `GET /api/member/me` | 登录 |
 | 购物车 | `GET/POST/PUT/DELETE /api/cart...` | 登录 |
 | 订单 | `POST /api/orders`、`GET /api/orders`、`POST /api/orders/{id}/pay`、`POST /api/orders/{id}/cancel` | 登录 |
 | 后台商品/分类/订单/统计 | `/api/admin/**` | 管理员 |

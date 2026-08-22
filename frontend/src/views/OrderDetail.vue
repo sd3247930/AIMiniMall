@@ -2,6 +2,7 @@
 import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { getOrder } from '@/api/order'
+import { discountText } from '@/utils/member'
 
 const route = useRoute()
 const router = useRouter()
@@ -31,6 +32,11 @@ onMounted(async () => {
         <el-descriptions-item label="收货地址" :span="2">{{ order.receiverAddress }}</el-descriptions-item>
         <el-descriptions-item label="支付方式">{{ order.payMethodText }}</el-descriptions-item>
         <el-descriptions-item label="支付时间">{{ order.paidAt || '未支付' }}</el-descriptions-item>
+        <el-descriptions-item label="会员等级">{{ order.memberLevelText }}</el-descriptions-item>
+        <el-descriptions-item v-if="order.discountRate < 1" label="会员折扣">{{ discountText(order.discountRate) }}</el-descriptions-item>
+        <el-descriptions-item v-if="order.discountRate < 1" label="商品原价">
+          <span class="original-price">¥{{ order.originalAmount }}</span>
+        </el-descriptions-item>
         <el-descriptions-item label="订单金额" :span="2">
           <span class="price">{{ order.totalAmount }}</span>
         </el-descriptions-item>
@@ -95,6 +101,11 @@ onMounted(async () => {
   height: 48px;
   border-radius: 6px;
   object-fit: cover;
+}
+
+.original-price {
+  color: #999;
+  text-decoration: line-through;
 }
 
 .back {

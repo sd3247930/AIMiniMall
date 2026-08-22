@@ -20,6 +20,7 @@ const routes = [
       { path: 'orders', name: 'orders', component: () => import('@/views/Orders.vue'), meta: { requiresAuth: true } },
       { path: 'orders/:id', name: 'order-detail', component: () => import('@/views/OrderDetail.vue'), meta: { requiresAuth: true } },
       { path: 'orders/:id/pay', name: 'order-pay', component: () => import('@/views/OrderPay.vue'), meta: { requiresAuth: true } },
+      { path: 'member', name: 'member', component: () => import('@/views/Member.vue'), meta: { requiresAuth: true } },
     ],
   },
   {

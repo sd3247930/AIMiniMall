@@ -7,6 +7,8 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import com.minimall.util.MemberTier;
+
 /**
  * 订单响应（含明细）
  */
@@ -16,6 +18,10 @@ public class OrderDto {
     private Long id;
     private String orderNo;
     private String username;
+    private BigDecimal originalAmount;
+    private BigDecimal discountRate;
+    private Integer memberLevel;
+    private String memberLevelText;
     private BigDecimal totalAmount;
     private String status;
     private String statusText;
@@ -33,6 +39,10 @@ public class OrderDto {
         dto.setId(order.getId());
         dto.setOrderNo(order.getOrderNo());
         dto.setUsername(order.getUser().getUsername());
+        dto.setOriginalAmount(order.getOriginalAmount());
+        dto.setDiscountRate(order.getDiscountRate());
+        dto.setMemberLevel(order.getMemberLevel());
+        dto.setMemberLevelText(MemberTier.levelText(order.getMemberLevel() == null ? 0 : order.getMemberLevel()));
         dto.setTotalAmount(order.getTotalAmount());
         dto.setStatus(order.getStatus());
         dto.setStatusText(order.getStatusText());

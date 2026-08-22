@@ -43,7 +43,8 @@ public class SecurityConfig {
                 .requestMatchers("/api/auth/**", "/h2-console/**",
                         "/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**", "/error").permitAll()
                 // 商品与分类查询公开
-                .requestMatchers(HttpMethod.GET, "/api/products/**", "/api/categories/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/products/**", "/api/categories/**",
+                        "/api/member/levels").permitAll()
                 // 管理员接口需要 ADMIN 角色
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 // 其余接口（购物车、订单等）需要登录

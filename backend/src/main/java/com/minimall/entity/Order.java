@@ -39,6 +39,18 @@ public class Order {
     @Column(name = "total_amount", nullable = false, precision = 10, scale = 2)
     private BigDecimal totalAmount;
 
+    /** 订单原价合计（会员折扣前） */
+    @Column(name = "original_amount", nullable = false, precision = 10, scale = 2)
+    private BigDecimal originalAmount = BigDecimal.ZERO;
+
+    /** 下单时会员折扣率（1.00 = 无折扣），订单快照 */
+    @Column(name = "discount_rate", nullable = false, precision = 4, scale = 2)
+    private BigDecimal discountRate = BigDecimal.ONE;
+
+    /** 下单时会员等级快照 */
+    @Column(name = "member_level", nullable = false)
+    private Integer memberLevel = 0;
+
     /** 订单状态（英文常量，见类注释） */
     @Column(nullable = false, length = 20)
     private String status;
