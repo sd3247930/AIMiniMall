@@ -3,7 +3,8 @@
 -- 仅初始化分类与商品；管理员账号由应用启动时自动创建
 -- =============================================================
 
-INSERT INTO categories (id, name, sort, status, created_at) VALUES
+-- 使用 MERGE INTO（H2 幂等写入）：文件库重启重复执行也不会产生重复数据
+MERGE INTO categories (id, name, sort, status, created_at) KEY(id) VALUES
     (1, '手机数码', 1, TRUE, CURRENT_TIMESTAMP),
     (2, '电脑办公', 2, TRUE, CURRENT_TIMESTAMP),
     (3, '家用电器', 3, TRUE, CURRENT_TIMESTAMP),
@@ -11,7 +12,7 @@ INSERT INTO categories (id, name, sort, status, created_at) VALUES
     (5, '食品生鲜', 5, TRUE, CURRENT_TIMESTAMP),
     (6, '美妆个护', 6, TRUE, CURRENT_TIMESTAMP);
 
-INSERT INTO products (id, category_id, name, description, price, stock, image, status, created_at, updated_at) VALUES
+MERGE INTO products (id, category_id, name, description, price, stock, image, status, created_at, updated_at) KEY(id) VALUES
     (1, 1, '无线蓝牙耳机 Pro', '主动降噪，30 小时续航，支持快充与双设备连接。', 199.00, 120, '/images/products/product-1.svg', TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
     (2, 1, '智能手表 S8', '1.9 英寸高清屏，血氧心率监测，14 天超长续航。', 1299.00, 50, '/images/products/product-2.svg', TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
     (3, 2, '机械键盘 87 键', 'Gasket 结构，全键热插拔，三模连接，办公游戏两相宜。', 329.00, 80, '/images/products/product-3.svg', TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),

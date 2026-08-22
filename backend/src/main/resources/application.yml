@@ -4,10 +4,10 @@ server:
 spring:
   application:
     name: minimall-backend
-  # 默认使用 H2 内存数据库，零安装即可启动；
+  # 默认使用 H2 文件数据库（backend/data/minimall），零安装、重启数据不丢失；
   # 如需 MySQL，请使用 --spring.profiles.active=dev 激活 application-dev.yml
   datasource:
-    url: jdbc:h2:mem:minimall;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    url: jdbc:h2:file:./data/minimall;MODE=MySQL;DATABASE_TO_LOWER=TRUE;AUTO_SERVER=TRUE
     driver-class-name: org.h2.Driver
     username: sa
     password: ""
@@ -27,6 +27,9 @@ spring:
   sql:
     init:
       mode: always
+      # 显式指定 UTF-8 读取脚本：Windows 中文系统默认按 GBK 解码，
+      # 不设置会导致 data.sql 里的中文商品名/分类名变成乱码
+      encoding: UTF-8
       schema-locations: classpath:db/schema.sql
       data-locations: classpath:db/data.sql
   jackson:

@@ -32,7 +32,7 @@
 | --- | --- |
 | 前端 | Vue 3（Composition API）+ Vite + Vue Router + Pinia + Axios + Element Plus |
 | 后端 | Java 17 + Spring Boot 3.2 + Spring Security + JWT + Spring Data JPA |
-| 数据库 | 默认 H2 内存库（零安装）；支持 MySQL 8.0 |
+| 数据库 | 默认 H2 文件库（零安装、重启数据不丢）；支持 MySQL 8.0 |
 | 构建 | 前端 npm / Vite，后端 Maven |
 
 ## 目录结构
@@ -117,7 +117,7 @@ copy .env.example .env   # 填入阿里云百炼 DASHSCOPE_API_KEY
 - Node.js 18+（前端）
 - MySQL 8.0（可选，默认 H2 无需安装数据库）
 
-### 1. 启动后端（默认 H2 内存库，免装数据库）
+### 1. 启动后端（默认 H2 文件库，免装数据库）
 
 ```bash
 cd backend
@@ -134,8 +134,9 @@ java -jar target/minimall-backend-1.0.0.jar
 - 后端地址：`http://localhost:8080`
 - Swagger 文档：`http://localhost:8080/swagger-ui.html`
 - H2 控制台：`http://localhost:8080/h2-console`
-  - JDBC URL：`jdbc:h2:mem:minimall`，用户名 `sa`，密码留空
+  - JDBC URL：`jdbc:h2:file:./data/minimall`，用户名 `sa`，密码留空
 - 首次启动自动完成：建表 → 写入 6 个分类、12 个示例商品 → 创建管理员账号
+- 数据保存在 `backend/data/`（H2 文件库），**重启不丢失**；想重置数据，删除 `backend/data` 目录后重启即可
 
 ### 2. 启动前端
 
@@ -201,5 +202,6 @@ cd backend && mvn -DskipTests package
 - **端口被占用**：后端改 `application.yml` 的 `server.port`；前端改 `vite.config.js` 的 `server.port`。
 - **Windows 下重新打包报 `Unable to rename ... jar`**：说明有旧的后端进程还在运行，先停止它再打包。
 - **终端中文乱码**：仅影响控制台显示，把终端编码切到 UTF-8（`chcp 65001`）即可；接口数据本身是 UTF-8。
+- **页面/商品名出现乱码**：根因是 Windows 中文系统下 Spring 读取 `data.sql` 时默认按 GBK 解码，已在 `application.yml` 通过 `spring.sql.init.encoding: UTF-8` 修复；若旧数据已乱码，删除 `backend/data` 目录重新初始化。
 - **MySQL 连接失败**：确认数据库已创建、`application-dev.yml` 账号密码正确、MySQL 允许远程/本地连接。
 - **角色权限**：注册用户默认是普通用户；需要管理员请在数据库 `users` 表把该用户 `role` 改为 `ADMIN` 后重新登录。

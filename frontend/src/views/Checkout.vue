@@ -6,7 +6,7 @@ import { getCart } from '@/api/cart'
 import { createOrder } from '@/api/order'
 import { useUserStore } from '@/stores/user'
 import { useCartStore } from '@/stores/cart'
-import { memberLevelText, discountText } from '@/utils/member'
+import { memberLevelText, discountText, calcDiscountedTotal } from '@/utils/member'
 
 const router = useRouter()
 const userStore = useUserStore()
@@ -15,7 +15,7 @@ const cartStore = useCartStore()
 const summary = ref({ items: [], totalCount: 0, totalAmount: 0 })
 // 会员折扣预估：按当前用户等级计算应付金额
 const memberRate = computed(() => userStore.user?.memberDiscountRate || 1)
-const discountedTotal = computed(() => Math.round(summary.value.totalAmount * memberRate.value * 100) / 100)
+const discountedTotal = computed(() => calcDiscountedTotal(summary.value.totalAmount, memberRate.value))
 const savings = computed(() => Math.round((summary.value.totalAmount - discountedTotal.value) * 100) / 100)
 const submitting = ref(false)
 const formRef = ref()

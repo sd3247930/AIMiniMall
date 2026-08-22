@@ -1,0 +1,8 @@
+# 测试专用 profile：使用 H2 内存库，避免污染开发用的文件库（backend/data/）
+# 其余配置（JWT、sql.init、jpa 等）沿用主 application.yml
+spring:
+  datasource:
+    url: jdbc:h2:mem:minimall-test;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""

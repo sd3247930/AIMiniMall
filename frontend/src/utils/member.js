@@ -17,3 +17,8 @@ export function discountText(rate) {
 export function memberTagText(level) {
   return level > 0 ? memberLevelText(level) : '普通会员'
 }
+
+/** 计算会员折扣后的应付金额（四舍五入到分） */
+export function calcDiscountedTotal(amount, rate) {
+  return Math.round((amount || 0) * (rate || 1) * 100) / 100
+}
