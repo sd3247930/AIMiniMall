@@ -1,0 +1,19 @@
+# MySQL 开发环境配置：java -jar app.jar --spring.profiles.active=dev
+# 数据库连接信息可通过环境变量覆盖：
+#   MINIMALL_DB_URL / MINIMALL_DB_USERNAME / MINIMALL_DB_PASSWORD
+spring:
+  datasource:
+    url: ${MINIMALL_DB_URL:jdbc:mysql://localhost:3306/minimall?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&createDatabaseIfNotExist=true}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${MINIMALL_DB_USERNAME:root}
+    password: ${MINIMALL_DB_PASSWORD:root}
+  jpa:
+    hibernate:
+      ddl-auto: update
+  sql:
+    init:
+      # MySQL 下由应用启动器幂等初始化数据（admin 账号 + 示例商品），脚本供手动初始化参考
+      mode: never
+  h2:
+    console:
+      enabled: false

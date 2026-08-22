@@ -1,0 +1,49 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: minimall-backend
+  # 默认使用 H2 内存数据库，零安装即可启动；
+  # 如需 MySQL，请使用 --spring.profiles.active=dev 激活 application-dev.yml
+  datasource:
+    url: jdbc:h2:mem:minimall;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    # 让 data.sql 在 Hibernate 建表之后执行
+    defer-datasource-initialization: true
+    properties:
+      hibernate:
+        format_sql: true
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+      data-locations: classpath:db/data.sql
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+
+minimall:
+  jwt:
+    # 生产环境务必通过环境变量 MINIMALL_JWT_SECRET 覆盖
+    secret: ${MINIMALL_JWT_SECRET:minimall-secret-key-change-me-in-production-0123456789}
+    expiration: 86400000
+  admin:
+    username: ${MINIMALL_ADMIN_USERNAME:admin}
+    password: ${MINIMALL_ADMIN_PASSWORD:admin123}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs

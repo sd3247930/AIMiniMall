@@ -1,0 +1,73 @@
+/* ============ Mini Mall 全局样式 ============ */
+
+:root {
+  /* 主题色：活力橙红（电商风） */
+  --el-color-primary: #ee4d2d;
+  --el-color-primary-light-3: #f2765e;
+  --el-color-primary-light-5: #f59a88;
+  --el-color-primary-light-7: #f9bdb1;
+  --el-color-primary-light-8: #fbcec6;
+  --el-color-primary-light-9: #fdeae5;
+  --el-color-primary-dark-2: #c93c22;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  background: #f5f6f7;
+  color: #333;
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: 1200px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* 商品价格 */
+.price {
+  color: #ee4d2d;
+  font-weight: 700;
+}
+
+.price::before {
+  content: '¥';
+  font-size: 0.75em;
+  margin-right: 1px;
+}
+
+/* 通用卡片 */
+.page-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* 页面标题 */
+.page-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+/* 分页居中 */
+.pagination-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
