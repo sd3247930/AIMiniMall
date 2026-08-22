@@ -91,7 +91,7 @@ AIMiniMall/
 从鲲鹏记账项目迁移并适配到本项目技术栈（Vue 3 + Spring Boot）：
 
 - **4 个子代理**（`.codex/agents/`）：`tester`（JUnit + node:test 测试）、`reviewer`（代码审查）、`quality-engineer`（安全审计 + 注释检查）、`gitcommit-agent`（测试 → 质量检查 → 提交）。
-- **27 个技能**（`.codex/skills/`）：13 个中文工作流技能（代码审查、注释检查、安全审计、单元测试、运行项目、项目初始化、文档生成、构建体积优化、重新打包、Git 管理、存档提交、上传 GitHub、识图/生图）+ 14 个 [Superpowers](https://github.com/obra/superpowers) 工作流技能（头脑风暴、计划、TDD、调试、代码评审等）。
+- **28 个技能**（`.codex/skills/`）：14 个中文工作流技能（代码审查、注释检查、安全审计、单元测试、运行项目、项目初始化、文档生成、构建体积优化、重新打包、Git 管理、存档提交、上传 GitHub、识图/生图、CRUD 代码生成）+ 14 个 [Superpowers](https://github.com/obra/superpowers) 工作流技能（头脑风暴、计划、TDD、调试、代码评审等）。
 - **质量门禁**（`.githooks/` + `.codex/hooks/`）：提交前校验两张通行证（单元测试 + 质量检查），指纹与工作区一致才放行。
 
 启用 git 钩子（首次克隆后执行一次）：
