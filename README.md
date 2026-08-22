@@ -110,7 +110,7 @@ copy .env.example .env   # 填入阿里云百炼 DASHSCOPE_API_KEY
 
 ## 商品示例图更换
 
-示例图位于 `frontend/public/images/products/`（product-1.svg ~ product-12.svg），
+示例图位于 `frontend/public/images/products/`（product-1.png ~ product-12.png，AI 生成的 1024×1024 商品图），
 数据库 `products.image` 字段记录图片路径。三种更换方式与图片规格建议见
 [docs/change-product-images.md](docs/change-product-images.md)。
 

@@ -33,7 +33,7 @@
 - Consumes: 现有 `OrderRepository.findAll(Specification, Pageable)`、`Order` 实体（orderNo/status/user）
 - Produces: `OrderSpecs.build(String status, String keyword)` 返回 `Specification<Order>`；`OrderService.adminPage(String status, String keyword, int page, int size)`；`AdminOrderController.list(page, size, status, keyword)`；前端 `adminOrders({ page, size, status, keyword })`
 
-- [ ] **Step 1: 写失败测试（RED）**
+- [x] **Step 1: 写失败测试（RED）**
 
 `OrderSpecsTest.java`（@DataJpaTest + H2）：保存用户与两笔订单（orderNo 分别为 `202608220001`/`202608220002`，状态 `PAID`/`PENDING_PAYMENT`），断言 `OrderSpecs.build(null, "0001")` 只查出一笔。
 
@@ -109,12 +109,12 @@ class OrderSpecsTest {
 }
 ```
 
-- [ ] **Step 2: 运行测试确认失败（编译失败 = RED）**
+- [x] **Step 2: 运行测试确认失败（编译失败 = RED）**
 
 Run: `cd backend && mvn -q test -Dtest=OrderSpecsTest`
 Expected: FAIL（`OrderSpecs` 不存在，编译错误）
 
-- [ ] **Step 3: 实现 OrderSpecs（GREEN）**
+- [x] **Step 3: 实现 OrderSpecs（GREEN）**
 
 ```java
 package com.minimall.repository;
@@ -148,21 +148,21 @@ public final class OrderSpecs {
 }
 ```
 
-- [ ] **Step 4: 运行测试确认通过（GREEN）**
+- [x] **Step 4: 运行测试确认通过（GREEN）**
 
 Run: `cd backend && mvn -q test -Dtest=OrderSpecsTest`
 Expected: PASS
 
-- [ ] **Step 5: 接线服务层、控制器与前端**
+- [x] **Step 5: 接线服务层、控制器与前端**
 
 `OrderService.adminPage` 改为 `adminPage(String status, String keyword, int page, int size)`，内部调用 `OrderSpecs.build(status, keyword)`；`AdminOrderController.list` 增加 `@RequestParam(required = false) String keyword`；前端 `adminOrders` 传 keyword，`OrderManage.vue` 加“订单号搜索”输入框。
 
-- [ ] **Step 6: 全量回归**
+- [x] **Step 6: 全量回归**
 
 Run: `cd backend && mvn -q test` 与 `cd frontend && npm test`
 Expected: 全部通过
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add -A
@@ -183,11 +183,11 @@ git commit -m "feat: 管理端订单支持按订单号模糊搜索"
 - Consumes: `imagegen.js`（DashScope qwen-image-3.0，key 从全局 claude-vision-skill 的 .env 读取，不写入项目）
 - Produces: 12 张 1024×1024 PNG；数据库路径 `/images/products/product-N.png`
 
-- [ ] **Step 1: 配置生图环境（不落盘 key）**
+- [x] **Step 1: 配置生图环境（不落盘 key）**
 
 从 `C:\Users\Administrator\.codex\skills\claude-vision-skill\.env` 读取 `DASHSCOPE_API_KEY` 设为进程环境变量；`IMAGE_MODEL=qwen-image-3.0`。
 
-- [ ] **Step 2: 循环调用 imagegen.js 生成 12 张商品图**
+- [x] **Step 2: 循环调用 imagegen.js 生成 12 张商品图**
 
 对每个商品执行：
 
@@ -197,19 +197,19 @@ node ".codex/skills/claude-vision-skill/imagegen.js" --size 1024*1024 --name pro
 
 商品描述清单：1 白色无线蓝牙耳机及充电盒 / 2 黑色智能手表 / 3 深灰色机械键盘 / 4 轻薄便携显示器 / 5 米白色空气炸锅 / 6 不锈钢电热水壶 / 7 叠放的浅色纯棉T恤 / 8 白色运动跑鞋 / 9 咖啡豆与咖啡杯 / 10 每日坚果混合装包装 / 11 氨基酸洁面乳软管 / 12 保湿修护面膜盒装。
 
-- [ ] **Step 3: 校验生成结果**
+- [x] **Step 3: 校验生成结果**
 
 用 Python 读取 PNG IHDR 头，确认 12 张均为 1024×1024 且文件非空；失败的重新生成一次。
 
-- [ ] **Step 4: 复制到项目并更新引用**
+- [x] **Step 4: 复制到项目并更新引用**
 
 把 `生成图/product-N.png` 复制到 `frontend/public/images/products/`；`data.sql` 与 `DataInitializer` 中 image 改为 `/images/products/product-N.png`；删除旧 SVG 示例图；更新 `docs/change-product-images.md`。
 
-- [ ] **Step 5: 验收**
+- [x] **Step 5: 验收**
 
 Run: `cd backend && mvn -q -DskipTests package` → 重启后端 → 请求 `/api/products` 确认 image 字段为新路径且文件存在；`cd frontend && npm run build` 确认构建通过。
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add -A

@@ -2,7 +2,7 @@
 
 ## 一、图片存在哪里
 
-- **本地示例图**：`frontend/public/images/products/`，共 12 张（product-1.svg ~ product-12.svg），目前是渐变底色的 SVG 占位图。
+- **本地示例图**：`frontend/public/images/products/`，共 12 张（product-1.png ~ product-12.png），目前是 AI 生成的 1024×1024 电商商品图。
 - **图片路径**：数据库 `products.image` 字段保存路径，例如 `/images/products/product-1.svg`。
 - **前端展示**：商品卡片/详情页用 `<img :src="product.image">` 渲染；以 `/images/...` 开头的路径由前端静态资源目录提供，以 `http(s)://` 开头则直接加载网络图片。
 
@@ -10,8 +10,8 @@
 
 | 商品 ID | 默认图片路径 |
 | --- | --- |
-| 1 | /images/products/product-1.svg |
-| 2 | /images/products/product-2.svg |
+| 1 | /images/products/product-1.png |
+| 2 | /images/products/product-2.png |
 | … | …（以此类推） |
 
 ## 二、三种更换方式（按需选择）
@@ -19,13 +19,13 @@
 ### 方式一：直接覆盖同名文件（最简单，推荐）
 
 1. 准备新图片（建议正方形 1:1，600×600 ~ 1024×1024，PNG / JPG / WebP / SVG 均可）。
-2. 用新图片**直接覆盖** `frontend/public/images/products/product-1.svg`（要换第几个商品就覆盖第几张）。
+2. 用新图片**直接覆盖** `frontend/public/images/products/product-1.png`（要换第几个商品就覆盖第几张）。
 3. 刷新页面：
    - 开发模式（`npm run dev`）：浏览器强刷（Ctrl+F5）即可；
    - 生产模式：先 `cd frontend && npm run build` 再部署 `dist/`。
 
-> 注意：覆盖时**保持文件名不变**（如 product-1.svg），数据库里的路径就不用改。
-> 如果换成了 png/jpg，需同步把数据库 `image` 字段改成 `/images/products/product-1.png`（见方式二）。
+> 注意：覆盖时**保持文件名不变**（如 product-1.png），数据库里的路径就不用改。
+> 如果换成 jpg/webp，需同步把数据库 `image` 字段改成对应的新扩展名（见方式二）。
 
 ### 方式二：新增图片文件 + 修改商品图片地址（保留原图）
 
