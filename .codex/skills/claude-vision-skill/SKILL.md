@@ -8,13 +8,13 @@ description: 当用户分享、上传图片或要求分析/描述/识别图片�
 当前会话的底层模型可能不具备原生识图能力。遇到图片时，不要用 Read 工具直接读取图片二进制内容，改用 vision.js 调用视觉模型：
 
 ```
-node "D:\codex code\AIMiniMall\.codex\skills\claude-vision-skill\vision.js" "<图片路径>" "请用中文描述这张图片的内容"
+node ".codex/skills/claude-vision-skill/vision.js" "<图片路径>" "请用中文描述这张图片的内容"
 ```
 
 网络图片用 `--url` 参数：
 
 ```
-node "D:\codex code\AIMiniMall\.codex\skills\claude-vision-skill\vision.js" --url "<图片URL>" "请用中文描述这张图片的内容"
+node ".codex/skills/claude-vision-skill/vision.js" --url "<图片URL>" "请用中文描述这张图片的内容"
 ```
 
 ## 触发场景
@@ -26,7 +26,7 @@ node "D:\codex code\AIMiniMall\.codex\skills\claude-vision-skill\vision.js" --ur
 ## 首次使用（本项目内配置）
 
 ```bash
-cd "D:\codex code\AIMiniMall\.codex\skills\claude-vision-skill"
+cd .codex/skills/claude-vision-skill
 npm install            # 安装 dotenv（可选，没有 .env 时可跳过）
 copy .env.example .env # 然后编辑 .env 填入真实 DASHSCOPE_API_KEY
 ```
@@ -61,12 +61,12 @@ copy .env.example .env # 然后编辑 .env 填入真实 DASHSCOPE_API_KEY
 
 文生图（T2I）：
 ```
-node "D:\codex code\AIMiniMall\.codex\skills\claude-vision-skill\imagegen.js" "<详细提示词>"
+node ".codex/skills/claude-vision-skill/imagegen.js" "<详细提示词>"
 ```
 
 参考图生图/图像编辑（I2I，最多 3 张参考图）：
 ```
-node "D:\codex code\AIMiniMall\.codex\skills\claude-vision-skill\imagegen.js" --ref "<参考图路径或URL>" "<编辑指令>"
+node ".codex/skills/claude-vision-skill/imagegen.js" --ref "<参考图路径或URL>" "<编辑指令>"
 ```
 
 可选参数：`--size 1024*1024`、`--n 2`、`--negative "..."`、`--seed 42`、`--out <目录>`、`--no-extend`。生成图片默认保存到执行目录下的 `生成图/` 文件夹。

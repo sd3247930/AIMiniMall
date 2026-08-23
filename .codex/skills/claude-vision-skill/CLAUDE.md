@@ -3,7 +3,7 @@
 你的底层模型不具备原生识图能力。遇到图片时，**不要用 Read 工具**，改用 vision.js：
 
 ```
-node "D:\codex code\AIMiniMall\.codex\skills\claude-vision-skill\vision.js" "<图片路径>" "用中文描述这张图片"
+node ".codex/skills/claude-vision-skill/vision.js" "<图片路径>" "用中文描述这张图片"
 ```
 
 ## 触发场景
@@ -14,7 +14,7 @@ node "D:\codex code\AIMiniMall\.codex\skills\claude-vision-skill\vision.js" "<�
 
 ## 首次使用
 
-1. `cd "D:\codex code\AIMiniMall\.codex\skills\claude-vision-skill" && npm install`
+1. `cd .codex/skills/claude-vision-skill && npm install`
 2. 把 `.env.example` 复制为 `.env`，填入 `DASHSCOPE_API_KEY`（阿里云百炼）
 3. `.env` 禁止提交；也支持用同名环境变量传入
 

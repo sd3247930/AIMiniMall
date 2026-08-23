@@ -29,9 +29,9 @@ developer_instructions = '''
 '''
 
 [[skills.config]]
-path = "D:/codex code/AIMiniMall/.codex/skills/security-audit/SKILL.md"
+path = ".codex/skills/security-audit/SKILL.md"
 enabled = true
 
 [[skills.config]]
-path = "D:/codex code/AIMiniMall/.codex/skills/comments-check/SKILL.md"
+path = ".codex/skills/comments-check/SKILL.md"
 enabled = true

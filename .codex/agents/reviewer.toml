@@ -14,5 +14,5 @@ developer_instructions = '''
 '''
 
 [[skills.config]]
-path = "D:/codex code/AIMiniMall/.codex/skills/code-review/SKILL.md"
+path = ".codex/skills/code-review/SKILL.md"
 enabled = true
